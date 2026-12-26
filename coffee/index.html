@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Зерно: кофейня</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Manrope&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,sans-serif}
+header,main,footer{max-width:1160px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+b,h1,h3{font-family:var(--f),sans-serif}
+b{font-size:24px}
+h1{font-size:clamp(34px,6vw,68px);line-height:1.1}
+h3{font-size:23px;margin-bottom:6px}
+button{font:600 16px Manrope,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:40px;padding:14px 26px;cursor:pointer}
+a{color:inherit;text-decoration:none}
+svg{display:block;width:100%;height:100%}
+.a{fill:var(--a)}.b{fill:var(--b)}.c{fill:var(--ink)}
+.art{aspect-ratio:1;border-radius:28px;overflow:hidden;background:color-mix(in srgb,var(--a) 16%,var(--bg))}
+.hero{display:grid;gap:32px;align-items:center;margin-bottom:48px}
+.txt p{font-size:20px;margin:18px 0 26px}
+.items,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+article{padding:24px;border-radius:24px;background:color-mix(in srgb,var(--ink) 7%,var(--bg))}
+footer{opacity:.75;font-size:14px;padding-top:48px}
+@media(min-width:760px){.split .hero{grid-template-columns:1fr 1fr}.bento .hero{grid-template-columns:3fr 2fr;align-items:stretch}}
+.center .hero{text-align:center}.center .art{aspect-ratio:auto;height:400px}
+.center article{background:none;border-top:3px solid var(--a);border-radius:0;padding:20px 0}
+.poster .hero{position:relative;min-height:620px;align-items:end}
+.poster .art{position:absolute;inset:0;aspect-ratio:auto}
+.poster .txt{position:relative;background:var(--bg);margin:16px;padding:28px;border-radius:24px;max-width:640px}
+.bento .txt{background:color-mix(in srgb,var(--a) 18%,var(--bg));padding:36px;border-radius:28px}
+</style>
+</head>
+<body class="split" style="--bg:#f6efe7;--ink:#2b170f;--a:#b5652c;--b:#e8c39e;--f:'Playfair Display'">
+<header><b>Зерно</b><a href="../">Все работы</a></header>
+<main>
+<section class="hero"><div class="txt"><h1>Кофе, ради которого выходят пораньше</h1><p>Обжариваем зерно сами и варим его при вас.</p><button onclick="this.textContent='Демо: заявка не отправлена'">Заказать с собой</button></div><div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="200" cy="200" r="190" class="a"/><circle cx="200" cy="200" r="156" class="b"/><circle cx="200" cy="200" r="122" class="a"/><circle cx="200" cy="200" r="88" class="b"/><circle cx="200" cy="200" r="54" class="a"/></svg></div></section>
+<section class="items"><article><h3>Эспрессо</h3><p>Плотный и сладкий, без горечи</p></article><article><h3>Фильтр</h3><p>Новый сорт каждую неделю</p></article><article><h3>Выпечка</h3><p>Круассаны из печи с восьми утра</p></article></section>
+</main>
+<footer>Зерно. Концепт для портфолио.</footer>
+</body>
+</html>
