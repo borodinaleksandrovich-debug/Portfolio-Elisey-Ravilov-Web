@@ -1,0 +1,94 @@
+name: generate
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sites:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Create sites
+        run: |
+          if [ -f index.html ]; then echo "index.html уже есть: нужен новый репозиторий"; exit 1; fi
+          python3 - <<'EOF'
+          import os
+          sites = [
+           ("coffee","Зерно","Кофейня","Playfair Display","split",0,"#f6efe7 #2b170f #b5652c #e8c39e","Кофе, ради которого выходят пораньше","Обжариваем зерно сами и варим его при вас.","Заказать с собой","Эспрессо:Плотный и сладкий, без горечи|Фильтр:Новый сорт каждую неделю|Выпечка:Круассаны из печи с восьми утра"),
+           ("barber","Остриё","Барбершоп","Oswald","poster",1,"#14161a #f4f1ea #c9a45c #3a3f4a","Стрижка, которая держит форму","Мастер подберёт длину под ваш ритм жизни.","Записаться","Стрижка:Машинка и ножницы, укладка|Борода:Контур, горячее полотенце, масло|Отец и сын:Два кресла рядом в одно время"),
+           ("fitness","Пульс","Фитнес-клуб","Unbounded","bento",5,"#f2fff6 #06281c #12b76a #8ee6b8","Тренируйтесь в своём темпе","Зал, группы и тренер, который помнит ваши цели.","Пробное занятие","Зал:Свободные веса и тренажёры|Группы:Йога, танцы и силовые|Тренер:Личный план и разбор техники"),
+           ("dental","Белый кит","Стоматология","Comfortaa","split",3,"#f1f8ff #0c2a4a #3d8bfd #a9d1ff","Лечим зубы спокойно","Объясняем каждый шаг и называем цену заранее.","Записаться на осмотр","Осмотр:Снимок и план лечения|Гигиена:Мягкая чистка и советы|Дети:Первое знакомство без страха"),
+           ("travel","Компас","Туры","Montserrat","poster",2,"#fdf6ee #14324a #ee7b4d #ffcf99","Горы ближе, чем кажется","Маленькие группы и маршруты на выходные.","Выбрать маршрут","Поход:Два дня с палатками у озера|Конный тур:Для тех, кто в седле впервые|Фототур:Рассветы и мастер-класс"),
+           ("studio","Линия","Архитектурное бюро","Jost","center",4,"#eef0f0 #15181b #6b8f9c #c5d3d8","Дома, в которых много света","Проектируем и ведём стройку до ключей.","Обсудить проект","Проект:Планы, фасады и смета|Интерьер:Спокойные материалы|Надзор:Приезжаем на площадку каждую неделю"),
+           ("school","Кодик","Школа программирования","Tektur","bento",1,"#141033 #f1efff #7c5cff #2fd4c4","Напишите первую игру за месяц","Занятия для подростков в группах по шесть человек.","Начать учиться","Python:Основы через маленькие игры|Сайты:HTML, CSS и свой проект|Боты:Помощник для мессенджера"),
+           ("flowers","Лепесток","Цветы","Cormorant Garamond","center",3,"#fff0f3 #3a0b2a #d6336c #f7a8c0","Букеты, которые говорят за вас","Собираем из свежего среза в день доставки.","Выбрать букет","Сезонный:Что лучше всего цветёт сейчас|Свадебный:Обсудим платье и зал|Подписка:Новый букет каждую неделю"),
+           ("grill","Угли","Ресторан","Prata","poster",0,"#1c120e #fbeee0 #e2582f #6e2a1a","Еда с живого огня","Мясо, овощи и лепёшки прямо из печи.","Забронировать стол","Гриль:Стейки и шашлык на углях|Печь:Лепёшки и томлёные блюда|Веранда:Пледы и вид на сад"),
+           ("realty","Квартал","Недвижимость","Rubik","split",4,"#f5f7fb #101a3a #2f55d4 #b4c2f5","Квартира без лишних просмотров","Показываем только то, что подходит по запросу.","Подобрать жильё","Покупка:Проверим документы|Аренда:Договор и акт приёмки|Продажа:Фото, оценка и показы"),
+           ("sound","Винил","Студия звукозаписи","Russo One","bento",0,"#17121f #f6eefe #ff5fa2 #5b3fd6","Запишите то, что звучит в голове","Тихая комната, хорошие микрофоны и звукорежиссёр.","Занять время","Вокал:Запись и обработка|Подкаст:До четырёх голосов|Сведение:Готовый трек для площадок"),
+           ("cosmetics","Роса","Косметика","Lora","center",5,"#f4f8ee #22331a #7ba05b #d3e4b4","Простой уход на каждый день","Три средства вместо переполненной полки.","Собрать набор","Очищение:Мягкий гель без стянутости|Сыворотка:Лёгкая, впитывается быстро|Крем:Защищает от ветра и мороза"),
+          ]
+          def art(m):
+              if m == 0:
+                  s = "".join('<circle cx="200" cy="200" r="%d" class="%s"/>' % (r, "ab"[i % 2]) for i, r in enumerate(range(190, 20, -34)))
+              elif m == 1:
+                  s = "".join('<rect x="%d" y="-100" width="38" height="600" rx="19" class="%s" transform="rotate(32 200 200)"/>' % (x, "ab"[i % 2]) for i, x in enumerate(range(-60, 460, 62)))
+              elif m == 2:
+                  s = '<circle cx="280" cy="100" r="46" class="b"/><path class="a" d="M0 320L130 120 230 270 300 180 400 310V400H0Z"/><path class="c" d="M0 350Q200 270 400 350V400H0Z"/>'
+              elif m == 3:
+                  s = "".join('<ellipse cx="200" cy="%d" rx="%d" ry="%d" class="%s" transform="rotate(%d 200 200)"/>' % (200 - r, r // 2, r, c, k * 45 + o) for r, c, o in ((95, "b", 0), (62, "a", 22)) for k in range(8)) + '<circle cx="200" cy="200" r="28" class="c"/>'
+              elif m == 4:
+                  s = "".join('<path class="%s" d="M%d 400V210a%d %d 0 0 1 %d 0V400Z"/>' % (c, 200 - w, w, w, 2 * w) for w, c in zip((175, 130, 85, 40), "baba"))
+              else:
+                  s = "".join('<circle cx="%d" cy="%d" r="%d" class="%s"/>' % (x, y, 8 + (x * 3 + y) // 64 % 5 * 5, "ab"[(x + y) // 64 % 2]) for x in range(40, 400, 64) for y in range(40, 400, 64))
+              return '<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + s + '</svg>'
+          css = """
+          *{box-sizing:border-box;margin:0}
+          body{background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,sans-serif}
+          header,main,footer{max-width:1160px;margin:auto;padding:20px}
+          header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+          b,h1,h3{font-family:var(--f),sans-serif}
+          b{font-size:24px}
+          h1{font-size:clamp(34px,6vw,68px);line-height:1.1}
+          h3{font-size:23px;margin-bottom:6px}
+          button{font:600 16px Manrope,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:40px;padding:14px 26px;cursor:pointer}
+          a{color:inherit;text-decoration:none}
+          svg{display:block;width:100%;height:100%}
+          .a{fill:var(--a)}.b{fill:var(--b)}.c{fill:var(--ink)}
+          .art{aspect-ratio:1;border-radius:28px;overflow:hidden;background:color-mix(in srgb,var(--a) 16%,var(--bg))}
+          .hero{display:grid;gap:32px;align-items:center;margin-bottom:48px}
+          .txt p{font-size:20px;margin:18px 0 26px}
+          .items,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+          article{padding:24px;border-radius:24px;background:color-mix(in srgb,var(--ink) 7%,var(--bg))}
+          footer{opacity:.75;font-size:14px;padding-top:48px}
+          @media(min-width:760px){.split .hero{grid-template-columns:1fr 1fr}.bento .hero{grid-template-columns:3fr 2fr;align-items:stretch}}
+          .center .hero{text-align:center}.center .art{aspect-ratio:auto;height:400px}
+          .center article{background:none;border-top:3px solid var(--a);border-radius:0;padding:20px 0}
+          .poster .hero{position:relative;min-height:620px;align-items:end}
+          .poster .art{position:absolute;inset:0;aspect-ratio:auto}
+          .poster .txt{position:relative;background:var(--bg);margin:16px;padding:28px;border-radius:24px;max-width:640px}
+          .bento .txt{background:color-mix(in srgb,var(--a) 18%,var(--bg));padding:36px;border-radius:28px}
+          """
+          def colors(c, font):
+              return "--bg:%s;--ink:%s;--a:%s;--b:%s;--f:'%s'" % (*c.split(), font)
+          def save(path, title, fonts, attrs, body):
+              links = "".join('<link href="https://fonts.googleapis.com/css2?family=%s&display=swap" rel="stylesheet">' % f.replace(" ", "+") for f in fonts)
+              with open(path, "w", encoding="utf-8") as out:
+                  out.write('<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>%s</title>\n%s\n<style>%s</style>\n</head>\n<body %s>\n%s\n</body>\n</html>\n' % (title, links, css, attrs, body))
+          cards = ""
+          for slug, name, topic, font, layout, m, c, head, sub, cta, items in sites:
+              button = """<button onclick="this.textContent='Демо: заявка не отправлена'">%s</button>""" % cta
+              blocks = "".join("<article><h3>%s</h3><p>%s</p></article>" % tuple(x.split(":")) for x in items.split("|"))
+              body = '<header><b>%s</b><a href="../">Все работы</a></header>\n<main>\n<section class="hero"><div class="txt"><h1>%s</h1><p>%s</p>%s</div><div class="art">%s</div></section>\n<section class="items">%s</section>\n</main>\n<footer>%s. Концепт для портфолио.</footer>' % (name, head, sub, button, art(m), blocks, name)
+              os.makedirs(slug, exist_ok=True)
+              save(slug + "/index.html", name + ": " + topic.lower(), [font, "Manrope"], 'class="%s" style="%s"' % (layout, colors(c, font)), body)
+              cards += '<a href="%s/" style="%s;color:#15161c"><div class="art">%s</div><h3>%s</h3><p>%s</p></a>' % (slug, colors(c, "Onest"), art(m), name, topic)
+          home = "--bg:#ffffff;--ink:#15161c;--a:#5b2ee5;--b:#cfc4ff;--f:'Onest'"
+          save("index.html", "Портфолио: мои работы", ["Onest", "Manrope"], 'style="%s"' % home, '<main><h1 style="margin:40px 0">Мои работы</h1><div class="grid">%s</div></main>\n<footer>Все компании вымышленные.</footer>' % cards)
+          open(".nojekyll", "w").close()
+          EOF
+      - name: Commit
+        run: |
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git add -A
+          git commit -m "Add portfolio sites"
+          git push
