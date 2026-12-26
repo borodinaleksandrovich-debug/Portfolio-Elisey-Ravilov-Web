@@ -3,42 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Зерно: кофейня</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Manrope&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,sans-serif}
-header,main,footer{max-width:1160px;margin:auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px}
-b,h1,h3{font-family:var(--f),sans-serif}
-b{font-size:24px}
-h1{font-size:clamp(34px,6vw,68px);line-height:1.1}
-h3{font-size:23px;margin-bottom:6px}
-button{font:600 16px Manrope,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:40px;padding:14px 26px;cursor:pointer}
-a{color:inherit;text-decoration:none}
-svg{display:block;width:100%;height:100%}
-.a{fill:var(--a)}.b{fill:var(--b)}.c{fill:var(--ink)}
-.art{aspect-ratio:1;border-radius:28px;overflow:hidden;background:color-mix(in srgb,var(--a) 16%,var(--bg))}
-.hero{display:grid;gap:32px;align-items:center;margin-bottom:48px}
-.txt p{font-size:20px;margin:18px 0 26px}
-.items,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-article{padding:24px;border-radius:24px;background:color-mix(in srgb,var(--ink) 7%,var(--bg))}
-footer{opacity:.75;font-size:14px;padding-top:48px}
-@media(min-width:760px){.split .hero{grid-template-columns:1fr 1fr}.bento .hero{grid-template-columns:3fr 2fr;align-items:stretch}}
-.center .hero{text-align:center}.center .art{aspect-ratio:auto;height:400px}
-.center article{background:none;border-top:3px solid var(--a);border-radius:0;padding:20px 0}
-.poster .hero{position:relative;min-height:620px;align-items:end}
-.poster .art{position:absolute;inset:0;aspect-ratio:auto}
-.poster .txt{position:relative;background:var(--bg);margin:16px;padding:28px;border-radius:24px;max-width:640px}
-.bento .txt{background:color-mix(in srgb,var(--a) 18%,var(--bg));padding:36px;border-radius:28px}
-</style>
+<title>Зерно</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;500;700&display=swap" rel="stylesheet">
+<style>:root{--paper:#f5efe6;--ink:#2a1a12;--accent:#a4471f;--line:#2a1a1230;--display:'Playfair Display';--text:'Manrope'}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:1rem/1.6 var(--text),sans-serif}
+h1,h2{font-family:var(--display),serif;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.25rem,8vw,4.75rem);margin-bottom:1.25rem}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:1.25rem}
+p{max-width:52ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.25em}
+svg{display:block;width:100%;height:auto}
+.page{width:min(100% - 2.5rem,68rem);margin-inline:auto}
+.masthead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-block:1.25rem;border-bottom:1px solid var(--line)}
+.masthead nav{display:flex;flex-wrap:wrap;gap:1.25rem}
+section{padding-block:clamp(2.5rem,7vw,5rem);border-bottom:1px solid var(--line)}
+.split{display:grid;gap:3rem;align-items:start}
+.split>*{min-width:0}
+@media(min-width:52rem){.split{grid-template-columns:1.15fr 1fr}}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:400}
+th,td{padding:.85rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+td{text-align:right;padding-left:1rem}
+.action{margin-top:1.75rem;padding:.9rem 1.5rem;font:600 1rem var(--text),sans-serif;background:var(--ink);color:var(--paper);border:0;cursor:pointer;transition:translate .15s}
+.action:hover{translate:0 -2px}
+.action:active{translate:0}
+.demo-note{display:block;margin-top:.6rem;font-size:.85rem;opacity:.75}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+footer{padding-block:2rem;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.action{transition:none}.action:hover{translate:none}}
+h1{font-size:clamp(2.1rem,5.5vw,3.75rem)}.label{border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:5px;margin:6px;padding:1.75rem;background:#fffaf3}.label svg{max-width:11rem;margin:0 auto 1.5rem;fill:none;stroke:var(--ink);stroke-width:1.5}.label h2{color:var(--accent)}.menu h2{font-style:italic}</style>
 </head>
-<body class="split" style="--bg:#f6efe7;--ink:#2b170f;--a:#b5652c;--b:#e8c39e;--f:'Playfair Display'">
-<header><b>Зерно</b><a href="../">Все работы</a></header>
-<main>
-<section class="hero"><div class="txt"><h1>Кофе, ради которого выходят пораньше</h1><p>Обжариваем зерно сами и варим его при вас.</p><button onclick="this.textContent='Демо: заявка не отправлена'">Заказать с собой</button></div><div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="200" cy="200" r="190" class="a"/><circle cx="200" cy="200" r="156" class="b"/><circle cx="200" cy="200" r="122" class="a"/><circle cx="200" cy="200" r="88" class="b"/><circle cx="200" cy="200" r="54" class="a"/></svg></div></section>
-<section class="items"><article><h3>Эспрессо</h3><p>Плотный и сладкий, без горечи</p></article><article><h3>Фильтр</h3><p>Новый сорт каждую неделю</p></article><article><h3>Выпечка</h3><p>Круассаны из печи с восьми утра</p></article></section>
-</main>
-<footer>Зерно. Концепт для портфолио.</footer>
+<body>
+<div class="page">
+<header class="masthead"><strong>Зерно</strong><nav><a href="#menu">Меню</a><a href="#visit">Часы</a><a href="../">Все работы</a></nav></header>
+<main><section class="split"><div><h1>Кофе, ради которого выходят пораньше</h1><p>Обжариваем зерно по понедельникам и варим его при вас. Можно сесть у окна или взять с собой.</p><button class="action" type="button">Заказать с собой</button><output class="demo-note">Демо-сайт: заявки не принимаются.</output></div><figure class="label"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M50 70h90v25a40 40 0 0 1-40 40H90a40 40 0 0 1-40-40zM140 78h8a16 16 0 0 1 0 32h-12M30 142h130M80 56c-12-14 12-22 0-40M110 56c-12-14 12-22 0-40"/></svg><h2>Эфиопия, Иргачеффе</h2><table><tr><th>Обработка</th><td>мытая</td></tr><tr><th>Высота</th><td>2000 м</td></tr><tr><th>Во вкусе</th><td>жасмин, персик</td></tr></table></figure></section><section class="menu split" id="menu"><div><h2>Из бара</h2><table><tr><th>Эспрессо</th><td>18 000</td></tr><tr><th>Фильтр недели</th><td>24 000</td></tr><tr><th>Капучино</th><td>28 000</td></tr></table></div><div><h2>Из печи</h2><table><tr><th>Круассан</th><td>22 000</td></tr><tr><th>Булочка с корицей</th><td>20 000</td></tr></table><p>Цены в сумах.</p></div></section><section id="visit"><h2>Заходите</h2><p>В будни с 7:30 до 21:00, в выходные с 9:00.</p></section></main>
+<footer>Зерно. Вымышленная компания, концепт для портфолио.</footer>
+</div>
+<script>document.querySelector(".action").onclick=()=>{document.querySelector(".demo-note").textContent="Заявка не отправлена: это демонстрационный сайт."}</script>
 </body>
 </html>

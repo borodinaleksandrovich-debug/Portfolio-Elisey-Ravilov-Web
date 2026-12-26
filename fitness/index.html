@@ -3,42 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Пульс: фитнес-клуб</title>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Manrope&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,sans-serif}
-header,main,footer{max-width:1160px;margin:auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px}
-b,h1,h3{font-family:var(--f),sans-serif}
-b{font-size:24px}
-h1{font-size:clamp(34px,6vw,68px);line-height:1.1}
-h3{font-size:23px;margin-bottom:6px}
-button{font:600 16px Manrope,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:40px;padding:14px 26px;cursor:pointer}
-a{color:inherit;text-decoration:none}
-svg{display:block;width:100%;height:100%}
-.a{fill:var(--a)}.b{fill:var(--b)}.c{fill:var(--ink)}
-.art{aspect-ratio:1;border-radius:28px;overflow:hidden;background:color-mix(in srgb,var(--a) 16%,var(--bg))}
-.hero{display:grid;gap:32px;align-items:center;margin-bottom:48px}
-.txt p{font-size:20px;margin:18px 0 26px}
-.items,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-article{padding:24px;border-radius:24px;background:color-mix(in srgb,var(--ink) 7%,var(--bg))}
-footer{opacity:.75;font-size:14px;padding-top:48px}
-@media(min-width:760px){.split .hero{grid-template-columns:1fr 1fr}.bento .hero{grid-template-columns:3fr 2fr;align-items:stretch}}
-.center .hero{text-align:center}.center .art{aspect-ratio:auto;height:400px}
-.center article{background:none;border-top:3px solid var(--a);border-radius:0;padding:20px 0}
-.poster .hero{position:relative;min-height:620px;align-items:end}
-.poster .art{position:absolute;inset:0;aspect-ratio:auto}
-.poster .txt{position:relative;background:var(--bg);margin:16px;padding:28px;border-radius:24px;max-width:640px}
-.bento .txt{background:color-mix(in srgb,var(--a) 18%,var(--bg));padding:36px;border-radius:28px}
-</style>
+<title>Пульс</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Unbounded&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&display=swap" rel="stylesheet">
+<style>:root{--paper:#f1f3ee;--ink:#0f241b;--accent:#0b7a49;--line:#0f241b30;--display:'Unbounded';--text:'Manrope'}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:1rem/1.6 var(--text),sans-serif}
+h1,h2{font-family:var(--display),serif;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.25rem,8vw,4.75rem);margin-bottom:1.25rem}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:1.25rem}
+p{max-width:52ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.25em}
+svg{display:block;width:100%;height:auto}
+.page{width:min(100% - 2.5rem,68rem);margin-inline:auto}
+.masthead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-block:1.25rem;border-bottom:1px solid var(--line)}
+.masthead nav{display:flex;flex-wrap:wrap;gap:1.25rem}
+section{padding-block:clamp(2.5rem,7vw,5rem);border-bottom:1px solid var(--line)}
+.split{display:grid;gap:3rem;align-items:start}
+.split>*{min-width:0}
+@media(min-width:52rem){.split{grid-template-columns:1.15fr 1fr}}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:400}
+th,td{padding:.85rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+td{text-align:right;padding-left:1rem}
+.action{margin-top:1.75rem;padding:.9rem 1.5rem;font:600 1rem var(--text),sans-serif;background:var(--ink);color:var(--paper);border:0;cursor:pointer;transition:translate .15s}
+.action:hover{translate:0 -2px}
+.action:active{translate:0}
+.demo-note{display:block;margin-top:.6rem;font-size:.85rem;opacity:.75}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+footer{padding-block:2rem;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.action{transition:none}.action:hover{translate:none}}
+h1{font-size:clamp(1.8rem,6vw,4rem)}.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}.week div{background:var(--paper);padding:1rem}ul{list-style:none}li{padding-top:.75rem}time{display:block;font-weight:700;color:var(--accent)}</style>
 </head>
-<body class="bento" style="--bg:#f2fff6;--ink:#06281c;--a:#12b76a;--b:#8ee6b8;--f:'Unbounded'">
-<header><b>Пульс</b><a href="../">Все работы</a></header>
-<main>
-<section class="hero"><div class="txt"><h1>Тренируйтесь в своём темпе</h1><p>Зал, группы и тренер, который помнит ваши цели.</p><button onclick="this.textContent='Демо: заявка не отправлена'">Пробное занятие</button></div><div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="40" cy="40" r="18" class="b"/><circle cx="40" cy="104" r="23" class="a"/><circle cx="40" cy="168" r="28" class="b"/><circle cx="40" cy="232" r="8" class="a"/><circle cx="40" cy="296" r="13" class="b"/><circle cx="40" cy="360" r="18" class="a"/><circle cx="104" cy="40" r="8" class="a"/><circle cx="104" cy="104" r="13" class="b"/><circle cx="104" cy="168" r="18" class="a"/><circle cx="104" cy="232" r="23" class="b"/><circle cx="104" cy="296" r="28" class="a"/><circle cx="104" cy="360" r="8" class="b"/><circle cx="168" cy="40" r="23" class="b"/><circle cx="168" cy="104" r="28" class="a"/><circle cx="168" cy="168" r="8" class="b"/><circle cx="168" cy="232" r="13" class="a"/><circle cx="168" cy="296" r="18" class="b"/><circle cx="168" cy="360" r="23" class="a"/><circle cx="232" cy="40" r="13" class="a"/><circle cx="232" cy="104" r="18" class="b"/><circle cx="232" cy="168" r="23" class="a"/><circle cx="232" cy="232" r="28" class="b"/><circle cx="232" cy="296" r="8" class="a"/><circle cx="232" cy="360" r="13" class="b"/><circle cx="296" cy="40" r="28" class="b"/><circle cx="296" cy="104" r="8" class="a"/><circle cx="296" cy="168" r="13" class="b"/><circle cx="296" cy="232" r="18" class="a"/><circle cx="296" cy="296" r="23" class="b"/><circle cx="296" cy="360" r="28" class="a"/><circle cx="360" cy="40" r="18" class="a"/><circle cx="360" cy="104" r="23" class="b"/><circle cx="360" cy="168" r="28" class="a"/><circle cx="360" cy="232" r="8" class="b"/><circle cx="360" cy="296" r="13" class="a"/><circle cx="360" cy="360" r="18" class="b"/></svg></div></section>
-<section class="items"><article><h3>Зал</h3><p>Свободные веса и тренажёры</p></article><article><h3>Группы</h3><p>Йога, танцы и силовые</p></article><article><h3>Тренер</h3><p>Личный план и разбор техники</p></article></section>
-</main>
-<footer>Пульс. Концепт для портфолио.</footer>
+<body>
+<div class="page">
+<header class="masthead"><strong>Пульс</strong><nav><a href="#week">Расписание</a><a href="#pass">Абонементы</a><a href="../">Все работы</a></nav></header>
+<main><section><h1>Тренируйтесь в своём темпе</h1><p>Зал открыт каждый день, а в группе не больше двенадцати человек.</p><button class="action" type="button">Прийти на пробное</button><output class="demo-note">Демо-сайт: заявки не принимаются.</output></section><section id="week"><h2>Неделя в зале</h2><div class="week"><div><strong>Понедельник</strong><ul><li><time>08:00</time>Йога</li><li><time>19:00</time>Силовая</li></ul></div><div><strong>Вторник</strong><ul><li><time>08:00</time>Растяжка</li><li><time>19:00</time>Бокс</li></ul></div><div><strong>Среда</strong><ul><li><time>08:00</time>Йога</li><li><time>19:00</time>Танцы</li></ul></div><div><strong>Четверг</strong><ul><li><time>08:00</time>Пилатес</li><li><time>19:00</time>Силовая</li></ul></div><div><strong>Пятница</strong><ul><li><time>08:00</time>Бег</li><li><time>19:00</time>Бокс</li></ul></div></div></section><section id="pass"><h2>Абонементы</h2><table><tr><th>Разовое занятие</th><td>60 000</td></tr><tr><th>Месяц</th><td>450 000</td></tr><tr><th>Полгода</th><td>2 200 000</td></tr></table><p>Цены в сумах.</p></section></main>
+<footer>Пульс. Вымышленная компания, концепт для портфолио.</footer>
+</div>
+<script>document.querySelector(".action").onclick=()=>{document.querySelector(".demo-note").textContent="Заявка не отправлена: это демонстрационный сайт."}</script>
 </body>
 </html>

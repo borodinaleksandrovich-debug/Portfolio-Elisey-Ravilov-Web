@@ -3,42 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Остриё: барбершоп</title>
-<link href="https://fonts.googleapis.com/css2?family=Oswald&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Manrope&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,sans-serif}
-header,main,footer{max-width:1160px;margin:auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px}
-b,h1,h3{font-family:var(--f),sans-serif}
-b{font-size:24px}
-h1{font-size:clamp(34px,6vw,68px);line-height:1.1}
-h3{font-size:23px;margin-bottom:6px}
-button{font:600 16px Manrope,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:40px;padding:14px 26px;cursor:pointer}
-a{color:inherit;text-decoration:none}
-svg{display:block;width:100%;height:100%}
-.a{fill:var(--a)}.b{fill:var(--b)}.c{fill:var(--ink)}
-.art{aspect-ratio:1;border-radius:28px;overflow:hidden;background:color-mix(in srgb,var(--a) 16%,var(--bg))}
-.hero{display:grid;gap:32px;align-items:center;margin-bottom:48px}
-.txt p{font-size:20px;margin:18px 0 26px}
-.items,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-article{padding:24px;border-radius:24px;background:color-mix(in srgb,var(--ink) 7%,var(--bg))}
-footer{opacity:.75;font-size:14px;padding-top:48px}
-@media(min-width:760px){.split .hero{grid-template-columns:1fr 1fr}.bento .hero{grid-template-columns:3fr 2fr;align-items:stretch}}
-.center .hero{text-align:center}.center .art{aspect-ratio:auto;height:400px}
-.center article{background:none;border-top:3px solid var(--a);border-radius:0;padding:20px 0}
-.poster .hero{position:relative;min-height:620px;align-items:end}
-.poster .art{position:absolute;inset:0;aspect-ratio:auto}
-.poster .txt{position:relative;background:var(--bg);margin:16px;padding:28px;border-radius:24px;max-width:640px}
-.bento .txt{background:color-mix(in srgb,var(--a) 18%,var(--bg));padding:36px;border-radius:28px}
-</style>
+<title>Остриё</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Manrope&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&display=swap" rel="stylesheet">
+<style>:root{--paper:#16171a;--ink:#ece6da;--accent:#c8a052;--line:#ece6da30;--display:'Oswald';--text:'Manrope'}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:1rem/1.6 var(--text),sans-serif}
+h1,h2{font-family:var(--display),serif;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.25rem,8vw,4.75rem);margin-bottom:1.25rem}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:1.25rem}
+p{max-width:52ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.25em}
+svg{display:block;width:100%;height:auto}
+.page{width:min(100% - 2.5rem,68rem);margin-inline:auto}
+.masthead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-block:1.25rem;border-bottom:1px solid var(--line)}
+.masthead nav{display:flex;flex-wrap:wrap;gap:1.25rem}
+section{padding-block:clamp(2.5rem,7vw,5rem);border-bottom:1px solid var(--line)}
+.split{display:grid;gap:3rem;align-items:start}
+.split>*{min-width:0}
+@media(min-width:52rem){.split{grid-template-columns:1.15fr 1fr}}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:400}
+th,td{padding:.85rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+td{text-align:right;padding-left:1rem}
+.action{margin-top:1.75rem;padding:.9rem 1.5rem;font:600 1rem var(--text),sans-serif;background:var(--ink);color:var(--paper);border:0;cursor:pointer;transition:translate .15s}
+.action:hover{translate:0 -2px}
+.action:active{translate:0}
+.demo-note{display:block;margin-top:.6rem;font-size:.85rem;opacity:.75}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+footer{padding-block:2rem;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.action{transition:none}.action:hover{translate:none}}
+h1{font-weight:500;font-size:clamp(2.4rem,10vw,7.5rem)}.comb{fill:var(--accent);margin-block:1.5rem 2.5rem}.prices th,.prices td{font:500 1.3rem var(--display),sans-serif}.prices td{color:var(--accent);white-space:nowrap}small{display:block;font:.85rem/1.5 var(--text),sans-serif;opacity:.75}</style>
 </head>
-<body class="poster" style="--bg:#14161a;--ink:#f4f1ea;--a:#c9a45c;--b:#3a3f4a;--f:'Oswald'">
-<header><b>Остриё</b><a href="../">Все работы</a></header>
-<main>
-<section class="hero"><div class="txt"><h1>Стрижка, которая держит форму</h1><p>Мастер подберёт длину под ваш ритм жизни.</p><button onclick="this.textContent='Демо: заявка не отправлена'">Записаться</button></div><div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-60" y="-100" width="38" height="600" rx="19" class="a" transform="rotate(32 200 200)"/><rect x="2" y="-100" width="38" height="600" rx="19" class="b" transform="rotate(32 200 200)"/><rect x="64" y="-100" width="38" height="600" rx="19" class="a" transform="rotate(32 200 200)"/><rect x="126" y="-100" width="38" height="600" rx="19" class="b" transform="rotate(32 200 200)"/><rect x="188" y="-100" width="38" height="600" rx="19" class="a" transform="rotate(32 200 200)"/><rect x="250" y="-100" width="38" height="600" rx="19" class="b" transform="rotate(32 200 200)"/><rect x="312" y="-100" width="38" height="600" rx="19" class="a" transform="rotate(32 200 200)"/><rect x="374" y="-100" width="38" height="600" rx="19" class="b" transform="rotate(32 200 200)"/><rect x="436" y="-100" width="38" height="600" rx="19" class="a" transform="rotate(32 200 200)"/></svg></div></section>
-<section class="items"><article><h3>Стрижка</h3><p>Машинка и ножницы, укладка</p></article><article><h3>Борода</h3><p>Контур, горячее полотенце, масло</p></article><article><h3>Отец и сын</h3><p>Два кресла рядом в одно время</p></article></section>
-</main>
-<footer>Остриё. Концепт для портфолио.</footer>
+<body>
+<div class="page">
+<header class="masthead"><strong>Остриё</strong><nav><a href="#prices">Цены</a><a href="#masters">Мастера</a><a href="../">Все работы</a></nav></header>
+<main><section><h1>Стрижка, которая держит форму</h1><svg class="comb" viewBox="0 0 680 44" aria-hidden="true"><rect width="680" height="12" rx="4"/><rect x="8" y="10" width="3" height="32" rx="1.5"/><rect x="17" y="10" width="3" height="32" rx="1.5"/><rect x="26" y="10" width="3" height="32" rx="1.5"/><rect x="35" y="10" width="3" height="32" rx="1.5"/><rect x="44" y="10" width="3" height="32" rx="1.5"/><rect x="53" y="10" width="3" height="32" rx="1.5"/><rect x="62" y="10" width="3" height="32" rx="1.5"/><rect x="71" y="10" width="3" height="32" rx="1.5"/><rect x="80" y="10" width="3" height="32" rx="1.5"/><rect x="89" y="10" width="3" height="32" rx="1.5"/><rect x="98" y="10" width="3" height="32" rx="1.5"/><rect x="107" y="10" width="3" height="32" rx="1.5"/><rect x="116" y="10" width="3" height="32" rx="1.5"/><rect x="125" y="10" width="3" height="32" rx="1.5"/><rect x="134" y="10" width="3" height="32" rx="1.5"/><rect x="143" y="10" width="3" height="32" rx="1.5"/><rect x="152" y="10" width="3" height="32" rx="1.5"/><rect x="161" y="10" width="3" height="32" rx="1.5"/><rect x="170" y="10" width="3" height="32" rx="1.5"/><rect x="179" y="10" width="3" height="32" rx="1.5"/><rect x="188" y="10" width="3" height="32" rx="1.5"/><rect x="197" y="10" width="3" height="32" rx="1.5"/><rect x="206" y="10" width="3" height="32" rx="1.5"/><rect x="215" y="10" width="3" height="32" rx="1.5"/><rect x="224" y="10" width="3" height="32" rx="1.5"/><rect x="233" y="10" width="3" height="32" rx="1.5"/><rect x="242" y="10" width="3" height="32" rx="1.5"/><rect x="251" y="10" width="3" height="32" rx="1.5"/><rect x="260" y="10" width="3" height="32" rx="1.5"/><rect x="269" y="10" width="3" height="32" rx="1.5"/><rect x="278" y="10" width="3" height="32" rx="1.5"/><rect x="287" y="10" width="3" height="32" rx="1.5"/><rect x="296" y="10" width="3" height="32" rx="1.5"/><rect x="305" y="10" width="3" height="32" rx="1.5"/><rect x="314" y="10" width="3" height="32" rx="1.5"/><rect x="323" y="10" width="3" height="32" rx="1.5"/><rect x="332" y="10" width="3" height="32" rx="1.5"/><rect x="341" y="10" width="3" height="22" rx="1.5"/><rect x="350" y="10" width="3" height="22" rx="1.5"/><rect x="359" y="10" width="3" height="22" rx="1.5"/><rect x="368" y="10" width="3" height="22" rx="1.5"/><rect x="377" y="10" width="3" height="22" rx="1.5"/><rect x="386" y="10" width="3" height="22" rx="1.5"/><rect x="395" y="10" width="3" height="22" rx="1.5"/><rect x="404" y="10" width="3" height="22" rx="1.5"/><rect x="413" y="10" width="3" height="22" rx="1.5"/><rect x="422" y="10" width="3" height="22" rx="1.5"/><rect x="431" y="10" width="3" height="22" rx="1.5"/><rect x="440" y="10" width="3" height="22" rx="1.5"/><rect x="449" y="10" width="3" height="22" rx="1.5"/><rect x="458" y="10" width="3" height="22" rx="1.5"/><rect x="467" y="10" width="3" height="22" rx="1.5"/><rect x="476" y="10" width="3" height="22" rx="1.5"/><rect x="485" y="10" width="3" height="22" rx="1.5"/><rect x="494" y="10" width="3" height="22" rx="1.5"/><rect x="503" y="10" width="3" height="22" rx="1.5"/><rect x="512" y="10" width="3" height="22" rx="1.5"/><rect x="521" y="10" width="3" height="22" rx="1.5"/><rect x="530" y="10" width="3" height="22" rx="1.5"/><rect x="539" y="10" width="3" height="22" rx="1.5"/><rect x="548" y="10" width="3" height="22" rx="1.5"/><rect x="557" y="10" width="3" height="22" rx="1.5"/><rect x="566" y="10" width="3" height="22" rx="1.5"/><rect x="575" y="10" width="3" height="22" rx="1.5"/><rect x="584" y="10" width="3" height="22" rx="1.5"/><rect x="593" y="10" width="3" height="22" rx="1.5"/><rect x="602" y="10" width="3" height="22" rx="1.5"/><rect x="611" y="10" width="3" height="22" rx="1.5"/><rect x="620" y="10" width="3" height="22" rx="1.5"/><rect x="629" y="10" width="3" height="22" rx="1.5"/><rect x="638" y="10" width="3" height="22" rx="1.5"/><rect x="647" y="10" width="3" height="22" rx="1.5"/><rect x="656" y="10" width="3" height="22" rx="1.5"/><rect x="665" y="10" width="3" height="22" rx="1.5"/></svg><div class="split"><div><p>Мастер посмотрит, как растут волосы, и предложит длину, с которой не придётся бороться по утрам.</p><button class="action" type="button">Записаться</button><output class="demo-note">Демо-сайт: заявки не принимаются.</output></div><div class="prices" id="prices"><table><tr><th>Стрижка<small>Мытьё и укладка включены</small></th><td>120 000</td></tr><tr><th>Борода<small>Горячее полотенце и масло</small></th><td>80 000</td></tr><tr><th>Отец и сын<small>Два кресла рядом</small></th><td>200 000</td></tr></table><small>Цены в сумах.</small></div></div></section><section id="masters"><h2>Кто стрижёт</h2><table><tr><th>Тимур</th><td>вт, чт, сб</td></tr><tr><th>Артём</th><td>пн, ср, пт</td></tr><tr><th>Рустам</th><td>пт, сб, вс</td></tr></table></section></main>
+<footer>Остриё. Вымышленная компания, концепт для портфолио.</footer>
+</div>
+<script>document.querySelector(".action").onclick=()=>{document.querySelector(".demo-note").textContent="Заявка не отправлена: это демонстрационный сайт."}</script>
 </body>
 </html>
