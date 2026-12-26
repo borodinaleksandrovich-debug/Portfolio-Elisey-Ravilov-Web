@@ -1,0 +1,159 @@
+name: redesign
+on: workflow_dispatch
+permissions:
+  contents: write
+  pages: write
+jobs:
+  redesign:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Rewrite pages
+        run: |
+          test -d coffee || { echo "Сначала запустите generate.yml"; exit 1; }
+          python3 - <<'EOF'
+          BASE = """
+          *{box-sizing:border-box;margin:0;padding:0}
+          body{background:var(--paper);color:var(--ink);font:1rem/1.6 var(--text),sans-serif}
+          h1,h2{font-family:var(--display),serif;line-height:1.1;text-wrap:balance}
+          h1{font-size:clamp(2.25rem,8vw,4.75rem);margin-bottom:1.25rem}
+          h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:1.25rem}
+          p{max-width:52ch;text-wrap:pretty}
+          a{color:inherit;text-underline-offset:.25em}
+          svg{display:block;width:100%;height:auto}
+          .page{width:min(100% - 2.5rem,68rem);margin-inline:auto}
+          .masthead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-block:1.25rem;border-bottom:1px solid var(--line)}
+          .masthead nav{display:flex;flex-wrap:wrap;gap:1.25rem}
+          section{padding-block:clamp(2.5rem,7vw,5rem);border-bottom:1px solid var(--line)}
+          .split{display:grid;gap:3rem;align-items:start}
+          .split>*{min-width:0}
+          @media(min-width:52rem){.split{grid-template-columns:1.15fr 1fr}}
+          table{width:100%;border-collapse:collapse}
+          th{text-align:left;font-weight:400}
+          th,td{padding:.85rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+          td{text-align:right;padding-left:1rem}
+          .action{margin-top:1.75rem;padding:.9rem 1.5rem;font:600 1rem var(--text),sans-serif;background:var(--ink);color:var(--paper);border:0;cursor:pointer;transition:translate .15s}
+          .action:hover{translate:0 -2px}
+          .action:active{translate:0}
+          .demo-note{display:block;margin-top:.6rem;font-size:.85rem;opacity:.75}
+          :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+          footer{padding-block:2rem;font-size:.85rem}
+          @media(prefers-reduced-motion:reduce){.action{transition:none}.action:hover{translate:none}}
+          """
+          def action(label):
+              return f'<button class="action" type="button">{label}</button><output class="demo-note">Демо-сайт: заявки не принимаются.</output>'
+          def table(*rows):
+              return "<table>" + "".join(f"<tr><th>{name}</th><td>{value}</td></tr>" for name, value in rows) + "</table>"
+          def page(folder, name, display, text, colors, css, links, main):
+              paper, ink, accent = colors.split()
+              theme = f":root{{--paper:{paper};--ink:{ink};--accent:{accent};--line:{ink}30;--display:'{display}';--text:'{text}'}}"
+              fonts = "".join(f'<link href="https://fonts.googleapis.com/css2?family={f.replace(" ", "+")}{weights}&display=swap" rel="stylesheet">' for f in {display, text} for weights in ("", ":wght@300;500;700"))
+              nav = "".join(f'<a href="#{anchor}">{title}</a>' for anchor, title in links) + '<a href="../">Все работы</a>'
+              script = 'document.querySelector(".action").onclick=()=>{document.querySelector(".demo-note").textContent="Заявка не отправлена: это демонстрационный сайт."}'
+              with open(f"{folder}/index.html", "w", encoding="utf-8") as file:
+                  file.write(f'<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{name}</title>\n{fonts}\n<style>{theme}{BASE}{css}</style>\n</head>\n<body>\n<div class="page">\n<header class="masthead"><strong>{name}</strong><nav>{nav}</nav></header>\n<main>{main}</main>\n<footer>{name}. Вымышленная компания, концепт для портфолио.</footer>\n</div>\n<script>{script}</script>\n</body>\n</html>\n')
+
+          cup = '<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M50 70h90v25a40 40 0 0 1-40 40H90a40 40 0 0 1-40-40zM140 78h8a16 16 0 0 1 0 32h-12M30 142h130M80 56c-12-14 12-22 0-40M110 56c-12-14 12-22 0-40"/></svg>'
+          page("coffee", "Зерно", "Playfair Display", "Manrope", "#f5efe6 #2a1a12 #a4471f",
+              "h1{font-size:clamp(2.1rem,5.5vw,3.75rem)}.label{border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:5px;margin:6px;padding:1.75rem;background:#fffaf3}.label svg{max-width:11rem;margin:0 auto 1.5rem;fill:none;stroke:var(--ink);stroke-width:1.5}.label h2{color:var(--accent)}.menu h2{font-style:italic}",
+              [("menu", "Меню"), ("visit", "Часы")],
+              f'<section class="split"><div><h1>Кофе, ради которого выходят пораньше</h1><p>Обжариваем зерно по понедельникам и варим его при вас. Можно сесть у окна или взять с собой.</p>{action("Заказать с собой")}</div><figure class="label">{cup}<h2>Эфиопия, Иргачеффе</h2>{table(("Обработка", "мытая"), ("Высота", "2000 м"), ("Во вкусе", "жасмин, персик"))}</figure></section>'
+              f'<section class="menu split" id="menu"><div><h2>Из бара</h2>{table(("Эспрессо", "18 000"), ("Фильтр недели", "24 000"), ("Капучино", "28 000"))}</div><div><h2>Из печи</h2>{table(("Круассан", "22 000"), ("Булочка с корицей", "20 000"))}<p>Цены в сумах.</p></div></section>'
+              '<section id="visit"><h2>Заходите</h2><p>В будни с 7:30 до 21:00, в выходные с 9:00.</p></section>')
+
+          comb = '<svg class="comb" viewBox="0 0 680 44" aria-hidden="true"><rect width="680" height="12" rx="4"/>' + "".join(f'<rect x="{x}" y="10" width="3" height="{32 if x < 340 else 22}" rx="1.5"/>' for x in range(8, 672, 9)) + "</svg>"
+          page("barber", "Остриё", "Oswald", "Manrope", "#16171a #ece6da #c8a052",
+              "h1{font-weight:500;font-size:clamp(2.4rem,10vw,7.5rem)}.comb{fill:var(--accent);margin-block:1.5rem 2.5rem}.prices th,.prices td{font:500 1.3rem var(--display),sans-serif}.prices td{color:var(--accent);white-space:nowrap}small{display:block;font:.85rem/1.5 var(--text),sans-serif;opacity:.75}",
+              [("prices", "Цены"), ("masters", "Мастера")],
+              f'<section><h1>Стрижка, которая держит форму</h1>{comb}<div class="split"><div><p>Мастер посмотрит, как растут волосы, и предложит длину, с которой не придётся бороться по утрам.</p>{action("Записаться")}</div><div class="prices" id="prices">{table(("Стрижка<small>Мытьё и укладка включены</small>", "120 000"), ("Борода<small>Горячее полотенце и масло</small>", "80 000"), ("Отец и сын<small>Два кресла рядом</small>", "200 000"))}<small>Цены в сумах.</small></div></div></section>'
+              f'<section id="masters"><h2>Кто стрижёт</h2>{table(("Тимур", "вт, чт, сб"), ("Артём", "пн, ср, пт"), ("Рустам", "пт, сб, вс"))}</section>')
+
+          profile = '<svg class="profile" viewBox="0 0 360 180" role="img" aria-label="Профиль высот: подъём с 1400 до 2600 метров"><path d="M10 150L70 128l40 8 60-52 45 8 55-62 80 66v74H10z" fill="var(--line)"/><path d="M10 150L70 128l40 8 60-52 45 8 55-62 80 66" fill="none" stroke="var(--ink)" stroke-width="2"/><g fill="var(--accent)"><circle cx="10" cy="150" r="5"/><circle cx="170" cy="84" r="5"/><circle cx="270" cy="30" r="5"/></g><text x="10" y="176">старт, 1400 м</text><text x="115" y="70">озеро, 2100 м</text><text x="222" y="15">перевал, 2600 м</text></svg>'
+          steps = "".join(f"<li><time>{t}</time><span>{what}</span></li>" for t, what in (("08:00", "Выезд из города, завтрак в дороге"), ("10:30", "Начинаем подъём от реки"), ("15:00", "Лагерь у озера, ставим палатки"), ("19:00", "Ужин на огне и разбор маршрута")))
+          page("travel", "Компас", "Literata", "Golos Text", "#eef1e8 #14302f #b4461a",
+              ".profile{max-width:36rem}.profile text{font-size:11px;fill:var(--ink)}figcaption{margin-top:1rem;font-style:italic}.route{list-style:none}.route li{display:grid;grid-template-columns:4.5rem 1fr;padding:1rem 0;border-top:1px dashed var(--ink)}time{font-weight:700;color:var(--accent)}",
+              [("route", "Маршрут")],
+              f'<section class="split"><div><h1>Горы ближе, чем кажется</h1><p>Два дня, группа до восьми человек и проводник, который никого не торопит.</p>{action("Выбрать дату")}</div><figure>{profile}<figcaption>Маршрут «Озеро и перевал», 14 км.</figcaption></figure></section>'
+              f'<section class="split" id="route"><div><h2>Первый день</h2><ol class="route">{steps}</ol></div><div><h2>Что взять</h2>{table(("Обувь", "с жёсткой подошвой"), ("Тёплая кофта", "ночью холодно"), ("Вода", "2 литра"))}</div></section>')
+
+          plan = '<svg class="plan" viewBox="0 0 320 240" role="img" aria-label="План первого этажа"><path stroke-width="7" d="M10 10h300v220H10z"/><path stroke-width="3" d="M190 10v90m0 40v90m0-80h120"/><path d="M190 100a40 40 0 0 1 40 40h-40"/><path stroke="var(--paper)" stroke-width="2" d="M40 10h120M10 60v120M220 10h60"/><text x="62" y="122">гостиная, 42 м²</text><text x="215" y="80">кухня, 18 м²</text><text x="215" y="194">кабинет, 12 м²</text></svg>'
+          page("studio", "Линия", "Jost", "Jost", "#f7f7f5 #17191b #49707f",
+              "h1{font-weight:300}.plan{fill:none;stroke:var(--ink)}.plan text{stroke:none;fill:var(--ink);font-size:11px}figcaption{margin-top:1rem;font-size:.85rem}.process{list-style-position:inside;columns:3 15rem;column-gap:2rem}.process li{break-inside:avoid;padding-block:1rem;border-top:1px solid var(--ink)}",
+              [("projects", "Проекты"), ("process", "Процесс")],
+              f'<section class="split"><div><h1>Дома, в которых много света</h1><p>Проектируем частные дома и ведём стройку до ключей. Начинаем с того, где у вас утро и где вечер.</p>{action("Обсудить проект")}</div><figure>{plan}<figcaption>Дом на склоне, первый этаж. Окна гостиной выходят на юг и запад.</figcaption></figure></section>'
+              f'<section id="projects"><h2>Проекты</h2>{table(("Дом на склоне", "240 м², 2026"), ("Дом-двор", "310 м², 2025"), ("Белая дача", "180 м², 2024"))}</section>'
+              '<section id="process"><h2>Как работаем</h2><ol class="process"><li>Смотрим участок и записываем ваш распорядок.</li><li>Рисуем два варианта плана и считаем смету.</li><li>Приезжаем на стройку каждую неделю.</li></ol></section>')
+          def times(*items):
+              return "".join(f"<li><time>{t}</time>{name}</li>" for t, name in items)
+          days = (("Понедельник", "Йога", "Силовая"), ("Вторник", "Растяжка", "Бокс"), ("Среда", "Йога", "Танцы"), ("Четверг", "Пилатес", "Силовая"), ("Пятница", "Бег", "Бокс"))
+          week = "".join(f"<div><strong>{d}</strong><ul>{times(('08:00', am), ('19:00', pm))}</ul></div>" for d, am, pm in days)
+          page("fitness", "Пульс", "Unbounded", "Manrope", "#f1f3ee #0f241b #0b7a49",
+              "h1{font-size:clamp(1.8rem,6vw,4rem)}.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}.week div{background:var(--paper);padding:1rem}ul{list-style:none}li{padding-top:.75rem}time{display:block;font-weight:700;color:var(--accent)}",
+              [("week", "Расписание"), ("pass", "Абонементы")],
+              f'<section><h1>Тренируйтесь в своём темпе</h1><p>Зал открыт каждый день, а в группе не больше двенадцати человек.</p>{action("Прийти на пробное")}</section><section id="week"><h2>Неделя в зале</h2><div class="week">{week}</div></section><section id="pass"><h2>Абонементы</h2>{table(("Разовое занятие", "60 000"), ("Месяц", "450 000"), ("Полгода", "2 200 000"))}<p>Цены в сумах.</p></section>')
+
+          whale = '<svg class="whale" viewBox="0 0 240 120" aria-hidden="true"><path d="M20 70c0-30 40-45 90-45s80 30 90 40l25-22c0 18-5 28-18 34-15 28-60 33-107 33S20 95 20 70zM20 78c30 14 70 14 100 0M70 16c-2-10-14-12-18-4m20 4c4-10 16-10 18-2"/><circle cx="52" cy="62" r="3"/></svg>'
+          page("dental", "Белый кит", "Nunito", "Nunito", "#f3f8fb #12344d #256690",
+              ".calm{text-align:center}.calm p{margin-inline:auto}.whale{max-width:18rem;margin:0 auto 2rem;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}.path{max-width:36rem;list-style-position:inside}.path li{padding-block:1.25rem;border-top:1px solid var(--line)}",
+              [("path", "Первый визит"), ("prices", "Цены")],
+              f'<section class="calm">{whale}<h1>Лечим зубы спокойно</h1><p>Объясняем каждый шаг и называем цену до начала лечения.</p>{action("Записаться на осмотр")}</section><section id="path"><h2>Как проходит первый визит</h2><ol class="path"><li>Разговор: что беспокоит и чего вы опасаетесь.</li><li>Осмотр и снимок.</li><li>План лечения со сроками и ценами. Решаете вы.</li></ol></section><section id="prices"><h2>Цены в сумах</h2>{table(("Осмотр и план", "100 000"), ("Профессиональная гигиена", "400 000"), ("Лечение кариеса", "от 350 000"))}</section>')
+
+          code = '<pre><code>name = input("Как тебя зовут? ")\nfor level in range(1, 4):\n    print(name, "уровень", level)</code></pre>'
+          page("school", "Кодик", "JetBrains Mono", "Golos Text", "#fbfbf7 #1d1b3a #5339c6",
+              "body{background-image:linear-gradient(#5339c614 1px,transparent 1px),linear-gradient(90deg,#5339c614 1px,transparent 1px);background-size:24px 24px}h1{font-size:clamp(1.7rem,5vw,3.25rem)}pre{background:var(--ink);color:var(--paper);padding:1rem;overflow-x:auto;font:.85rem/1.9 'JetBrains Mono',monospace}",
+              [("program", "Программа")],
+              f'<section class="split"><div><h1>Первая игра за месяц</h1><p>Подростки учатся в группах по шесть человек и пишут код с первого занятия.</p>{action("Начать учиться")}</div>{code}</section><section id="program"><h2>Четыре недели</h2>{table(("Неделя 1: переменные и ввод", "угадай число"), ("Неделя 2: условия", "квест с выбором"), ("Неделя 3: циклы", "кликер"), ("Неделя 4: свой проект", "показ родителям"))}</section>')
+
+          def bloom(petals, size):
+              leaves = "".join(f'<ellipse cx="50" cy="{50 - size / 2}" rx="{size / 4}" ry="{size / 2}" transform="rotate({i * 360 // petals} 50 50)"/>' for i in range(petals))
+              return f'<svg class="bloom" viewBox="0 0 100 130" aria-hidden="true">{leaves}<circle cx="50" cy="50" r="5"/><path d="M50 55q-8 35 0 72m-3-27q14-16 25-12-7 17-25 12"/></svg>'
+          shelf = "".join(f"<figure>{bloom(p, s)}<figcaption><span>{n}</span><span>{price}</span></figcaption></figure>" for n, price, p, s in (("Пионы", "320 000", 9, 38), ("Тюльпаны", "180 000", 5, 34), ("Полевой", "240 000", 14, 42)))
+          page("flowers", "Лепесток", "Cormorant Garamond", "Manrope", "#fbf3f1 #3b1f27 #a3354f",
+              "h1{font-style:italic;font-weight:500}.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.5rem}.shelf figure:nth-child(2){margin-top:3rem}.bloom{fill:none;stroke:var(--accent);stroke-width:.7;border:1px solid var(--line);padding:2rem;background:#fff9}figcaption{display:flex;justify-content:space-between;gap:1rem;padding-top:.75rem}",
+              [("shelf", "Букеты")],
+              f'<section><h1>Букеты, которые говорят за вас</h1><p>Собираем из свежего среза в день доставки.</p>{action("Заказать букет")}</section><section id="shelf"><h2>Сейчас в мастерской</h2><div class="shelf">{shelf}</div><p>Цены в сумах.</p></section>')
+
+          page("grill", "Угли", "Prata", "Manrope", "#1b1310 #f3e6da #e67c4a",
+              "h1,h2{font-weight:400}small{display:block;opacity:.75}td{white-space:nowrap;color:var(--accent)}",
+              [("menu", "Меню")],
+              f'<section><h1>Еда с живого огня</h1><p>Мясо, овощи и лепёшки из дровяной печи. Кухня открыта, за огнём можно наблюдать.</p>{action("Забронировать стол")}</section><section class="split" id="menu"><div><h2>С углей</h2>{table(("Рибай<small>с печёным перцем</small>", "190 000"), ("Шашлык из баранины<small>лук и гранат</small>", "85 000"), ("Баклажан<small>йогурт и орехи</small>", "55 000"))}</div><div><h2>Из печи</h2>{table(("Лепёшка<small>с кунжутом</small>", "15 000"), ("Томлёная говядина<small>шесть часов в казане</small>", "120 000"))}<p>Цены в сумах.</p></div></section>')
+
+          cards = "".join(f'<article data-rooms="{r}"><h2>{district}</h2><strong>{price} млн сум</strong><p>{r}-комн., {area} м², этаж {floor}</p></article>' for district, r, area, floor, price in (("Центр", 1, 38, "4 из 9", 620), ("Парковый", 2, 54, "2 из 5", 780), ("Речной", 3, 82, "7 из 12", 1350), ("Старый город", 2, 61, "5 из 9", 940), ("Южный", 1, 42, "8 из 16", 510), ("Садовый", 3, 90, "3 из 7", 1280)))
+          radios = "".join(f'<label><input type="radio" name="rooms" id="r{v}"{" checked" if v == 0 else ""}> {t}</label>' for v, t in enumerate(("Все", "1", "2", "3")))
+          hide = "".join(f"main:has(#r{n}:checked) article:not([data-rooms='{n}']){{display:none}}" for n in (1, 2, 3))
+          page("realty", "Квартал", "Onest", "Onest", "#f3f4f7 #141b33 #2447c6",
+              "h1{font-size:clamp(1.9rem,5vw,3rem)}section{padding-block:2rem}fieldset{border:0;margin-bottom:1.25rem}label{display:inline-block;padding:.5rem 1.25rem .5rem 0}.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.75rem}article{background:#fff;border:1px solid var(--line);padding:1rem}article h2{font-size:1.1rem;margin:0}article strong{color:var(--accent);font-size:1.35rem}" + hide,
+              [("list", "Квартиры")],
+              f'<section><h1>Квартиры без лишних просмотров</h1><p>Показываем только то, что подходит по запросу.</p>{action("Подобрать жильё")}</section><section id="list"><fieldset><legend>Комнат</legend>{radios}</fieldset><div class="list">{cards}</div></section>')
+
+          disc = '<svg class="disc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="var(--ink)"/>' + "".join(f'<circle cx="100" cy="100" r="{r}"/>' for r in range(44, 96, 4)) + '<circle cx="100" cy="100" r="34" fill="var(--accent)"/><circle cx="100" cy="100" r="3" fill="var(--paper)"/></svg>'
+          page("sound", "Винил", "Russo One", "Manrope", "#efe7da #201a17 #b03226",
+              "h1,h2{font-weight:400}.disc{max-width:26rem;margin-inline:auto;fill:none;stroke:var(--paper);stroke-opacity:.25}small{display:block;opacity:.75}",
+              [("price", "Трек-лист услуг")],
+              f'<section class="split"><div><h1>Запишите то, что звучит в голове</h1><p>Тихая комната, хорошие микрофоны и терпеливый звукорежиссёр.</p>{action("Занять время")}</div>{disc}</section><section id="price"><h2>Сторона А</h2>{table(("A1. Вокал<small>запись и обработка</small>", "200 000 в час"), ("A2. Подкаст<small>до четырёх голосов</small>", "150 000 в час"), ("A3. Сведение<small>готовый трек</small>", "600 000"))}</section>')
+
+          goods = (("Гель", "мягкое очищение", "овсяный экстракт, глицерин", "90 000", "M30 30h40l-4 96H34zM38 14h24v16H38z"),
+              ("Сыворотка", "увлажнение", "гиалуроновая кислота, пантенол", "160 000", "M32 56q0-12 12-14V12h12v30q12 2 12 14v70H32z"),
+              ("Крем", "защита от ветра", "масло ши, сквалан, церамиды", "130 000", "M18 78h64v48H18zM22 60h56v18H22z"))
+          bottles = "".join(f'<article><svg viewBox="0 0 100 140" aria-hidden="true"><path d="{shape}"/></svg><h2>{n}</h2><dl><dt>Задача</dt><dd>{goal}</dd><dt>Состав</dt><dd>{inside}</dd><dt>Цена</dt><dd>{price} сум</dd></dl></article>' for n, goal, inside, price, shape in goods)
+          page("cosmetics", "Роса", "Lora", "Manrope", "#f3f5ee #24311f #4d6b36",
+              ".range{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:2rem}.range svg{max-width:9rem;margin:0 auto 1.5rem;fill:#fff9;stroke:var(--ink);stroke-width:1.2}dt{font-size:.85rem;color:var(--accent);margin-top:.75rem}dd{border-bottom:1px solid var(--line);padding-bottom:.5rem}",
+              [("range", "Средства")],
+              f'<section><h1>Простой уход на каждый день</h1><p>Три средства вместо переполненной полки.</p>{action("Собрать набор")}</section><section class="range" id="range">{bottles}</section>')
+
+          works = (("coffee", "Зерно", "кофейня", "#f5efe6", "#2a1a12"), ("barber", "Остриё", "барбершоп", "#16171a", "#ece6da"), ("fitness", "Пульс", "фитнес-клуб", "#f1f3ee", "#0f241b"), ("dental", "Белый кит", "стоматология", "#f3f8fb", "#12344d"), ("travel", "Компас", "туры", "#eef1e8", "#14302f"), ("studio", "Линия", "архитектура", "#f7f7f5", "#17191b"), ("school", "Кодик", "школа кода", "#fbfbf7", "#1d1b3a"), ("flowers", "Лепесток", "цветы", "#fbf3f1", "#3b1f27"), ("grill", "Угли", "ресторан", "#1b1310", "#f3e6da"), ("realty", "Квартал", "недвижимость", "#f3f4f7", "#141b33"), ("sound", "Винил", "студия звукозаписи", "#efe7da", "#201a17"), ("cosmetics", "Роса", "косметика", "#f3f5ee", "#24311f"))
+          rows = "".join(f'<li><a href="{folder}/" style="background:{paper};color:{ink}"><strong>{name}</strong><span>{topic}</span></a></li>' for folder, name, topic, paper, ink in works)
+          with open("index.html", "w", encoding="utf-8") as file:
+              file.write(f'<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Портфолио: мои работы</title>\n<style>body{{margin:0 auto;max-width:60rem;padding:1.25rem;font:1rem/1.5 system-ui,sans-serif}}h1{{font-size:clamp(2rem,8vw,4rem)}}ul{{list-style:none;padding:0}}a{{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem;padding:1.75rem 1.25rem;margin-bottom:.5rem;border:1px solid #0002;text-decoration:none}}strong{{font-size:1.75rem}}a:hover strong{{text-decoration:underline}}</style>\n</head>\n<body>\n<main><h1>Мои работы</h1><ul>{rows}</ul></main>\n<footer>Все компании вымышленные.</footer>\n</body>\n</html>\n')
+          EOF
+      - name: Commit
+        run: |
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git add -A
+          git commit -m "Redesign all pages"
+          git push
+      - name: Update Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Обновите Pages вручную"
